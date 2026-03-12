@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Person Count Dashboard</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+</head>
+<body>
+
+  <h1>Person Count Dashboard</h1>
+  <p>Real-time person count: <span id="person-count"></span></p>
+
+  <script>
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyC1da8UXuOBHUzjQwX2WwakB4jkSPt_8Nc",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      databaseURL: "https://personcount-3bfa0-default-rtdb.firebaseio.com/",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_STORAGE_BUCKET",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "https://web.telegram.org/a/"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    const personCountRef = database.ref('person_count');
+    personCountRef.on('value', (snapshot) => {
+      const count = snapshot.val();
+      document.getElementById("person-count").innerText = count;
+    });
+  </script>
+
+</body>
+</html>
